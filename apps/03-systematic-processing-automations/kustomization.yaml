@@ -37,6 +37,7 @@ configMapGenerator:
       - automations/l1-to-l2.json
       - automations/l1-to-quicklook.json
       - automations/l2-to-quicklook.json
+      - automations/s1-ard-to-quicklook.json
   - name: prefect-automations-scripts-{{ app_name }}
     files:
       - scripts/create-automations.sh

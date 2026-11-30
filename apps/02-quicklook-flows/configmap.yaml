@@ -24,7 +24,7 @@ data:
     - prefect.deployments.steps.git_clone:
         repository: https://github.com/RS-PYTHON/rs-client-libraries.git
         # Keep this ref aligned with the image tag in job.yaml.
-        branch: v1.0a16
+        branch: develop
 
     definitions:
       work_pools:
@@ -32,6 +32,10 @@ data:
           name: {{ prefect3worker.integrated.name }}
 
     deployments:
+    - name: S1 ARD quicklook
+      tags: ["ard", "s1", "quicklook"]
+      entrypoint: ./rs_workflows/on_demand/sentinel1/s1_ard_quicklook.py:generate_s1_ard_quicklooks
+      work_pool: *my_work_pool
     - name: S3L1 OLCI quicklook
       tags: ["l1", "s3", "olci", "quicklook"]
       entrypoint: ./rs_workflows/on_demand/sentinel3/s3_l1_olci_quicklook.py:generate_s3l1_olci_quicklooks

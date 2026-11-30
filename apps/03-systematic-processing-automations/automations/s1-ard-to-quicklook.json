@@ -1,0 +1,42 @@
+{
+  "name": "S1 ARD quicklook on quicklook-inputs-ready",
+  "description": "Generate and register quicklooks for published S1 ARD products (CSL, GSL, NRB).",
+  "enabled": true,
+  "trigger": {
+    "type": "event",
+    "match": {
+      "prefect.resource.id": [
+        "rs-python.s1-ard-result.*"
+      ]
+    },
+    "match_related": {},
+    "after": [],
+    "expect": [
+      "rs-python.s1-ard.quicklook-inputs-ready"
+    ],
+    "for_each": [],
+    "posture": "Reactive",
+    "threshold": 1,
+    "within": 0
+  },
+  "actions": [
+    {
+      "type": "run-deployment",
+      "source": "selected",
+      "deployment_id": "${deployment_id:generate-s1-ard-quicklooks/S1 ARD quicklook}",
+      "parameters": {
+        "owner_id": {
+          "__prefect_kind": "jinja",
+          "template": "{{ event.payload.owner_id }}"
+        },
+        "published_items": {
+          "__prefect_kind": "json",
+          "value": {
+            "__prefect_kind": "jinja",
+            "template": "{{ event.payload.published_items | tojson }}"
+          }
+        }
+      }
+    }
+  ]
+}
