@@ -111,9 +111,12 @@ jobs:
             echo "Updating $file"
             sed -i -E "s|^[[:space:]]*branch:[[:space:]]*.*$|        branch: $BRANCH|" "$file"
           done
+          # The flow deployment jobs load the flows from the rs-client-libraries image: use the image of the branch,
+          # tagged with the branch name where '/' is replaced by '-'
+          TAG="${BRANCH//\//-}"
           find rs-workflow-deployment/apps -type f -name "job.yaml" | while read file; do
             echo "Updating $file"
-            sed -i -E "s|^[[:space:]]*value:[[:space:]]*develop.*$|          value: $BRANCH|" "$file"
+            sed -i -E "s|^([[:space:]]*image:[[:space:]]*ghcr.io/rs-python/prefect/rs-client-libraries/k8s):.*$|\1:$TAG|" "$file"
           done
       - name: Aggressive cleanup
         run: |

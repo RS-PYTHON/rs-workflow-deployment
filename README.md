@@ -42,8 +42,8 @@ Each application is a Kubernetes `Job` with a `ConfigMap`:
 | `02-conversion-flows` | `processing-integrated-k8s-pool` | Convert ADF, Convert ADF Group, Convert ADF Scheduled, Convert SAFE |
 | `02-on-demand-processing-flows` | `processing-integrated-k8s-pool` | Process Generic, Process L0, Process S1 L0, Process S1 ARD Reference, Process S1 ARD, Process S3 L0, Process S3 L1 OLCI, Process S3 L1 OLCI Systematic, Process S3 L2 OLCI, Process S3 L2 OLCI Systematic |
 | `02-on-demand-staging-flows` | `processing-integrated-k8s-pool` | Stage Aux CQL2, Stage Aux, Stage Cadip, Stage Prip |
-| `02-olci-quicklook-flows` | `processing-integrated-k8s-pool` | S3L1 OLCI quicklook, S3L2 OLCI quicklook, see [its README](apps/02-olci-quicklook-flows/README.md) |
-| `03-systematic-processing-automations` | | CADIP staging completed -> L0 (runs `Process L0`, that runs the Level-0 flow of the mission of the session), S03OLCL0_ generated -> S3 L1 OLCI, S03OLCEFR generated -> S3 L2 OLCI, S3 L1 OLCI quicklook on quicklook-inputs-ready, S3 L2 OLCI quicklook on quicklook-inputs-ready |
+| `02-quicklook-flows` | `processing-integrated-k8s-pool` | S1 ARD quicklook, S3L1 OLCI quicklook, S3L2 OLCI quicklook, see [its README](apps/02-quicklook-flows/README.md) |
+| `03-systematic-processing-automations` | | CADIP staging completed -> L0 (runs `Process L0`, that runs the Level-0 flow of the mission of the session), S03OLCL0_ generated -> S3 L1 OLCI, S03OLCEFR generated -> S3 L2 OLCI, S3 L1 OLCI quicklook on quicklook-inputs-ready, S3 L2 OLCI quicklook on quicklook-inputs-ready, S1 ARD quicklook on quicklook-inputs-ready |
 
 The flows and their parameters are described in [Prefect flows](https://github.com/RS-PYTHON/rs-client-libraries/blob/develop/docs/doc/flows/index.md),
 and the automations in [Systematic processing](https://github.com/RS-PYTHON/rs-client-libraries/blob/develop/docs/doc/advanced/systematic-processing.md).
