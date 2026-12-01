@@ -40,4 +40,4 @@ configMapGenerator:
       - automations/s1-ard-to-quicklook.json
   - name: prefect-automations-scripts-{{ app_name }}
     files:
-      - scripts/create-automations.sh
+      - scripts/upsert_automations.py
