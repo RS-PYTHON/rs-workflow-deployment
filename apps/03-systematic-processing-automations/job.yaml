@@ -25,13 +25,11 @@ spec:
         # The script and the automation JSON files are in the scripts and automations directories of this
         # application, see the configMapGenerator of kustomization.yaml
         command:
-        - bash
-        - /opt/prefect/scripts/create-automations.sh
+        - python
+        - /opt/prefect/scripts/upsert_automations.py
         env:
         - name: PREFECT_API_URL
           value: "http://prefect-copernicus-server.processing.svc.cluster.local:4200/api"
-        - name: AUTOMATIONS_DIR
-          value: /opt/prefect/automations
         volumeMounts:
         - name: automations
           mountPath: /opt/prefect/automations
