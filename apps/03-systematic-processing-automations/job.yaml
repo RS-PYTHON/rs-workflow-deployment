@@ -17,6 +17,9 @@ kind: Job
 metadata:
   name: prefect-automations-job-{{ app_name }}
 spec:
+  # The pod template of a job is immutable and a completed job is not run again: delete the job once finished, so
+  # that each installation creates a new job
+  ttlSecondsAfterFinished: 360
   template:
     spec:
       containers:
