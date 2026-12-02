@@ -29,6 +29,9 @@ data:
       work_pools:
         my_work_pool: &my_work_pool
           name: {{ prefect3worker.integrated.name }}
+          job_variables:
+            env:
+              PREFECT_HOME: /tmp/prefect
 
     deployments:
     - name: Process Generic
