@@ -27,8 +27,6 @@ spec:
         # Image of the flow runs, tagged with the rs-client-libraries version that the deployments pull (see
         # deploy_flows.py)
         image: ghcr.io/rs-python/prefect/rs-client-libraries/k8s:v1.0a17
-        # The develop tag is moved by each build: always pull the latest image
-        imagePullPolicy: Always
         command:
           - python
           - -c
