@@ -47,6 +47,6 @@ data:
       work_pool: *my_work_pool
 
     - name: Convert SAFE
-      tags: ["conversion", "staging", "on-demand"]
+      tags: ["conversion", "on-demand"]
       entrypoint: ./rs_workflows/on_demand_conversion.py:on_demand_conversion
       work_pool: *my_work_pool
