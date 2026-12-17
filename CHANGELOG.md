@@ -13,6 +13,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 >- **Fixed** for any bug fixes.
 >- **Security** in case of vulnerabilities.
 
+## [1.0a17] - 2026-12-17
+
+### Added
+
+- [PR#42](https://github.com/RS-PYTHON/rs-workflow-deployment/pull/42) : Deploy the Sentinel-1 ARD quicklook flow in a common quicklook application
+
+### Changed
+
+- [PR#41](https://github.com/RS-PYTHON/rs-workflow-deployment/pull/41) : Deploy the Prefect flows from the rs-client-libraries image, in a few seconds
+
+### Fixed
+
+- [PR#44](https://github.com/RS-PYTHON/rs-workflow-deployment/pull/44) : Delete the Prefect deployment and automation jobs once finished
+- [PR#43](https://github.com/RS-PYTHON/rs-workflow-deployment/pull/43) : Update the existing Prefect automations instead of duplicating them
+
 ## [1.0a16] - 2026-11-23
 
 ### Added
